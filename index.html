@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قاعدة في الخمسينة</title>
+<meta name="claude:search" content="قاعدة في الخمسينة لعبة أسئلة كرة قدم لفريقين على موبايل واحد. فيها بنك وريسك ومين اللاعب وتمثيل وإكس أو. واجهة عربية كحلي وأحمر.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;--bg:#0a1433;--card:#142352;--ink:#f4f6ff;--y:#e63946;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Cairo,Tahoma,sans-serif}
+body{background:repeating-linear-gradient(180deg,#0a1433 0 60px,#0d1a40 60px 120px);color:var(--ink);line-height:1.7;min-height:100vh}
+main{max-width:520px;margin:auto;padding:12px;animation:in .35s}@keyframes in{from{opacity:0;transform:scale(.96)}}
+button,input{font:inherit;border:0;border-radius:14px;padding:10px 14px}
+button{background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;border:1px solid #ffffff2a}button:active{transform:scale(.95)}button:disabled{opacity:.3}
+.y{background:var(--y);color:#fff}.g{background:#22c55e;color:#04210d}.r{background:#ef4444}
+input{width:100%;background:#fff;color:#111;margin:4px 0}
+.c{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.score button{font-size:1rem}.score b{display:block;font-size:2rem}.on{outline:3px solid var(--y)}
+h1{font-size:2rem;text-align:center;color:#ff5a66}.big{font-size:1.25rem;font-weight:700}
+.menu button{padding:22px;font-size:1.2rem}.ball{font-size:3.5rem;display:inline-block;animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.xo{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.xo>*{min-height:70px;display:grid;place-items:center;text-align:center;font-size:.85rem;border-radius:10px;padding:2px}
+@media(prefers-reduced-motion:reduce){.ball,main{animation:none}}
+.pitch{position:relative;width:min(330px,90vw);aspect-ratio:1;margin:8vh auto 24px;border:4px solid #fff8;border-radius:50%;display:grid;place-items:center;text-align:center}
+.pitch:before{content:"";position:absolute;top:50%;left:-40px;right:-40px;border-top:4px solid #fff5}.pitch:after{content:"⚽";position:absolute;bottom:-18px;font-size:2rem;animation:spin 5s linear infinite}
+.logo{position:relative;font-family:Lalezar,Cairo,sans-serif!important;transform:rotate(-5deg);line-height:1.15;background:#0a1433;padding:6px 14px;border-radius:18px;border:3px solid #e63946;box-shadow:8px 8px 0 #e63946}
+.logo span{display:block;font-family:inherit!important;font-size:2.6rem}.logo b{display:block;font-family:inherit!important;font-size:3.9rem;color:#ff5a66}
+.start{display:block;width:70%;margin:0 auto;font-size:1.6rem;padding:16px}.cards{display:flex;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap}.cards button{font-size:.8rem;padding:6px 8px;background:#000;border:2px dashed #e63946}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),m=$('#m');
+let S={n:['الفريق الأول','الفريق التاني'],p:[0,0],t:0,title:'قاعدة في الخمسينة'};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('safara')))}catch{}
+const save=()=>{try{localStorage.setItem('safara',JSON.stringify(S))}catch{}};
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const BANK=[['أول منتخب كسب كأس العالم سنة 1930؟','أوروجواي'],['بطل كأس العالم 2022؟','الأرجنتين'],['أكتر منتخب كسب كأس العالم؟','البرازيل'],['بطل دوري أبطال أوروبا 1988؟','آيندهوفن'],['بطل يورو 2004؟','اليونان'],['أكتر منتخب كسب أمم أفريقيا؟','مصر'],['أكتر نادي كسب دوري أبطال أوروبا؟','ريال مدريد'],['كأس العالم 2010 كان فين؟','جنوب أفريقيا'],['بطل كأس العالم 2018؟','فرنسا'],['بطل يورو 2016؟','البرتغال'],['بطل أمم أفريقيا 2019؟','الجزائر'],['أولد ترافورد ملعب أنهي نادي؟','مانشستر يونايتد'],['بطل كأس العالم 1934؟','إيطاليا'],['بطل كأس العالم 1938؟','إيطاليا'],['بطل كأس العالم 1954؟','ألمانيا الغربية'],['بطل كأس العالم 1958؟','البرازيل'],['بطل كأس العالم 1962؟','البرازيل'],['بطل كأس العالم 1970؟','البرازيل'],['بطل كأس العالم 1974؟','ألمانيا الغربية'],['بطل كأس العالم 1978؟','الأرجنتين'],['بطل كأس العالم 1982؟','إيطاليا'],['بطل كأس العالم 1986؟','الأرجنتين'],['بطل كأس العالم 1990؟','ألمانيا الغربية'],['بطل كأس العالم 1994؟','البرازيل'],['بطل كأس العالم 1998؟','فرنسا'],['بطل كأس العالم 2002؟','البرازيل'],['بطل كأس العالم 2006؟','إيطاليا'],['بطل كأس العالم 2010؟','إسبانيا'],['كأس العالم 1986 كان فين؟','المكسيك'],['كأس العالم 1990 كان فين؟','إيطاليا'],['كأس العالم 1994 كان فين؟','أمريكا'],['كأس العالم 2006 كان فين؟','ألمانيا'],['كأس العالم 2014 كان فين؟','البرازيل'],['كأس العالم 2018 كان فين؟','روسيا'],['كأس العالم 2022 كان فين؟','قطر'],['كأس العالم 2002 كان فين؟','كوريا واليابان'],['بطل يورو 1992؟','الدنمارك'],['بطل يورو 1996؟','ألمانيا'],['بطل يورو 2000؟','فرنسا'],['بطل يورو 2008؟','إسبانيا'],['بطل يورو 2012؟','إسبانيا'],['بطل يورو 2020؟','إيطاليا'],['بطل دوري أبطال أوروبا 1987؟','بورتو'],['بطل دوري أبطال أوروبا 1995؟','أياكس'],['بطل دوري أبطال أوروبا 1999؟','مانشستر يونايتد'],['بطل دوري أبطال أوروبا 2004؟','بورتو'],['بطل دوري أبطال أوروبا 2005؟','ليفربول'],['بطل دوري أبطال أوروبا 2010؟','إنتر'],['بطل دوري أبطال أوروبا 2012؟','تشيلسي'],['بطل دوري أبطال أوروبا 2013؟','بايرن ميونخ'],['بطل دوري أبطال أوروبا 2015؟','برشلونة'],['بطل دوري أبطال أوروبا 2023؟','مانشستر سيتي'],['كامب نو ملعب أنهي نادي؟','برشلونة'],['سانتياجو برنابيو ملعب أنهي نادي؟','ريال مدريد'],['أليانز أرينا ملعب أنهي نادي؟','بايرن ميونخ'],['ستامفورد بريدج ملعب أنهي نادي؟','تشيلسي'],['حديقة الأمراء ملعب أنهي نادي؟','باريس سان جيرمان'],['مين صاحب هدف «يد الله»؟','مارادونا'],['ميسي راح فين بعد باريس؟','إنتر ميامي'],['مين اللاعب الملقب بالظاهرة؟','رونالدو البرازيلي'],['هداف كأس العالم 2018؟','هاري كين'],['هداف كأس العالم 2014؟','خاميس رودريجيز'],['حارس مصر الملقب بالسد العالي؟','عصام الحضري'],['أول نادي لعب له رونالدو كمحترف؟','سبورتنج لشبونة'],['الكرة الذهبية 2007؟','كاكا'],['الكرة الذهبية 2018؟','مودريتش'],['الكرة الذهبية 2006؟','كانافارو'],['مدرب ليستر بطل الدوري 2016؟','رانييري'],['هالاند بيلعب لمنتخب إيه؟','النرويج'],['ليفاندوفسكي من أنهي بلد؟','بولندا'],['صلاح لعب لأنهي نادي في سويسرا؟','بازل'],['أول بطولة أمم أفريقيا كانت فين؟','السودان'],['مصر كسبت أمم أفريقيا كام مرة؟','7'],['المغرب خلص كأس العالم 2022 في المركز الكام؟','الرابع'],['ريال مدريد من أنهي مدينة؟','مدريد']];
+const RISK={'دوري الأبطال':[['بطل 2023؟','مانشستر سيتي'],['بطل 2012؟','تشيلسي'],['بطل 2005؟','ليفربول'],['بطل 1995؟','أياكس']],
+'يورو':[['بطل 2012؟','إسبانيا'],['بطل 2004؟','اليونان'],['بطل 1992؟','الدنمارك'],['بطل 2000؟','فرنسا']],
+'لاعيبة':[['هالاند من أنهي بلد؟','النرويج'],['الكرة الذهبية 2018؟','مودريتش'],['هداف كأس العالم 2018؟','هاري كين'],['أول نادي لرونالدو كمحترف؟','سبورتنج لشبونة']],
+'كأس العالم':[['بطل 2014؟','ألمانيا'],['بطل 1966؟','إنجلترا'],['أول مشاركة لمصر كانت سنة كام؟','1934'],['بطل 1950؟','أوروجواي']],
+'الكرة المصرية':[['لقب الأهلي المرتبط بلون الأحمر؟','الشياطين الحمر'],['مدرب مصر في تلات بطولات أفريقيا ورا بعض؟','حسن شحاتة'],['صلاح راح ليفربول من أنهي نادي؟','روما'],['مين جاب هدف نهائي أمم أفريقيا 2008؟','محمد أبو تريكة']],
+'أندية وملاعب':[['أنفيلد ملعب مين؟','ليفربول'],['نادي لقبه البلوجرانا؟','برشلونة'],['نادي لقبه السيدة العجوز؟','يوفنتوس'],['نادي ملعبه سيجنال إيدونا بارك؟','بوروسيا دورتموند']]};
+const WHO=[['زين الدين زيدان',['اتولدت في مرسيليا لأبوين من الجزائر','لعبت لبوردو ويوفنتوس','سجلت هدف على الطاير في نهائي دوري الأبطال 2002','نهائي كأس العالم 2006 خلص بالنسبالي بكارت أحمر','كسبت 3 دوري أبطال ورا بعض كمدرب']],
+['محمد أبو تريكة',['بدأت في نادي الترسانة','لقبي أمير القلوب','لعبت للأهلي سنين طويلة','رقمي المشهور 22','سجلت هدف نهائي أمم أفريقيا 2008']],
+['أندريس إنييستا',['اتربيت في أكاديمية لاماسيا','لعبت في خط الوسط برقم 8','ختمت سنين من مشواري في اليابان','كسبت يورو مرتين ورا بعض مع بلدي','سجلت هدف نهائي كأس العالم 2010']],
+['جيانلويجي بوفون',['بدأت في بارما','لعبت موسم في باريس سان جيرمان','كسبت كأس العالم 2006','قضيت أغلب مشواري في يوفنتوس','أنا حارس مرمى']]];
+const G={bank:['🏦 بنك','كل فريق له 3 جولات. الجولة 12 سؤال في 120 ثانية لفريق واحد. الصح ورا بعض: 1، 2، 4، 8. دوس «بنك» عشان تحفظ الرصيد. الغلط يصفّره، ولو الوقت خلص المعلّق بيضيع، ولو خلصت الـ12 سؤال بيتحفظ.'],
+charades:['🎭 تمثيل','واحد يشوف الكارت ويمثّل من غير كلام ولا إشارة لحاجة. 45 ثانية لصاحبه بس. لو ماعرفش، الخصم ليه 10 ثواني. 10 أسماء، والحكم يزود وينقص النقط.'],risk:['🎯 ريسك','4 أقسام، وتقدروا تغيّروا قسمين. كل فريق معاه كارت الحرامي (يسرق سؤال الخصم) وكارت 30 ثانية زيادة، كل كارت مرة واحدة.'],who:['🕵️ مين اللاعب؟','التلميحات بتظهر واحدة واحدة. كل ما تعرف بدري تكسب أكتر.'],xo:['❌⭕ إكس أو','قول لاعب لعب للنادي اللي في الصف ومن الجنسية اللي في العمود خلال 10 ثواني. ممنوع تكرر لاعب. 3 جولات.']};
+let timer;
+const next=()=>{S.t^=1;save()},add=n=>{S.p[S.t]+=n;save()};
+const head=k=>`<button data-go="menu">→ رجوع</button><h1>${G[k][0]}</h1><details class="c"><summary>القواعد</summary>${G[k][1]}</details><div class="two score">${S.n.map((n,i)=>`<button class="${i===S.t?'on':''}" data-team="${i}">${esc(n)}<b>${S.p[i]}</b></button>`).join('')}</div>`;
+const ends={};
+const clock=(k,sec,over)=>{clearInterval(timer);const e=$('#tm');const show=()=>{const l=ends[k]?Math.max(0,Math.ceil((ends[k]-Date.now())/1000)):sec;e.textContent=ends[k]?(l?'⏱ '+l:'🔔 الوقت خلص'):'▶ ابدأ '+sec+' ثانية';return l};
+const go=()=>{timer=setInterval(()=>{if(!show()){clearInterval(timer);navigator.vibrate?.(500);over?.()}},250)};show();if(ends[k]&&show())go();e.onclick=()=>{if(ends[k]&&show())return;ends[k]=Date.now()+sec*1000;clearInterval(timer);show();go()}};
+function home(){clearInterval(timer);R.forEach(x=>x.run=false);m.innerHTML=`<div class="pitch"><h1 class="logo" style="color:#fff"><span>قاعدة في</span><b>الخمسينة</b></h1></div><button class="y start" data-go="menu">ابدأ ▶</button>`;wire()}
+function menu(){clearInterval(timer);R.forEach(x=>x.run=false);m.innerHTML=`<button data-go="home">→ رجوع</button><div class="c">أسماء الفرق<div class="two">${S.n.map((n,i)=>`<input data-name="${i}" aria-label="اسم الفريق" value="${esc(n)}" maxlength="20">`).join('')}</div></div><div class="two menu">${Object.entries(G).map(([k,v])=>`<button data-go="${k}">${v[0]}</button>`).join('')}</div><p class="c"><button id="reset">ماتش جديد (تصفير)</button></p>`;
+m.querySelectorAll('[data-name]').forEach(x=>x.oninput=()=>{S.n[x.dataset.name]=x.value;save()});$('#reset').onclick=()=>{S.p=[0,0];R=fresh();cr=0;ci=0;ph='ready';newRisk();board.fill('');round=0;wins=[0,0];scored=false;save();menu()};wire()}
+function wire(){m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>({home,menu,bank,charades,risk,who,xo,photo})[b.dataset.go]());m.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{S.t=+b.dataset.team;save();m.querySelectorAll('[data-team]').forEach(x=>x.classList.toggle('on',x===b))})}
+const judge=(q,a,yes,no,k,sec)=>{m.insertAdjacentHTML('beforeend',`<div class="c" id="q"><button class="y" id="tm"></button><p class="big">${q}</p><button id="show">إظهار الإجابة (للحكم)</button><p class="big" id="ans" hidden>${a}</p><div class="two" style="margin-top:10px"><button class="g" id="ok">صح ✓</button><button class="r" id="no">غلط ✗</button></div></div>`);clock(k,sec);$('#show').onclick=()=>$('#ans').hidden=false;$('#ok').onclick=yes;$('#no').onclick=no;$('#q').scrollIntoView({block:'nearest'})};
+const RPT=3,fresh=()=>Array.from({length:RPT*2},()=>({q:0,chain:0,got:0,ms:120000,run:false,done:false}));
+let R=fresh(),cr=0;
+function bank(){clearInterval(timer);const r=R[cr],team=cr%2;S.t=team;
+const fmt=()=>Math.floor(Math.ceil(r.ms/1000)/60)+':'+String(Math.ceil(r.ms/1000)%60).padStart(2,'0');
+const [q,a]=BANK[(cr*12+r.q)%BANK.length];
+m.innerHTML=head('bank')+`<div style="display:flex;gap:6px;overflow-x:auto">${R.map((x,i)=>`<button data-r="${i}" class="${i===cr?'y':''}" style="white-space:nowrap">${esc(S.n[i%2])}: جولة ${Math.floor(i/2)+1}${x.done?' ✓':''}</button>`).join('')}</div>`+(r.done?`<div class="c"><p class="big">خلصت الجولة 👏</p><p>${esc(S.n[team])} جمع <b class="big">${r.got}</b> في الجولة</p>${R.every(x=>x.done)?'<button class="y" id="re">ماتش بنك جديد</button>':'<button class="y" id="nx">الجولة الجاية</button>'}</div>`
+:`<div class="c"><p class="big" id="tm">⏱ ${fmt()}</p><button class="g" id="go">${r.run?'⏸ إيقاف':'▶ بدء'}</button></div><div class="c">جولة ${esc(S.n[team])} | السؤال ${r.q+1} / 12<p class="big">${q}</p><button id="show">إظهار الإجابة (للحكم)</button><p class="big" id="ans" hidden>${a}</p><div class="two" style="margin-top:8px"><button class="g" id="ok" ${r.run?'':'disabled'}>صح ✓</button><button class="r" id="no" ${r.run?'':'disabled'}>غلط ✗</button></div></div><div class="c">الرصيد المعلّق: <b class="big">${r.chain}</b> | المحفوظ: <b class="big">${r.got}</b><br><button class="y" id="bk">بنك 💰</button></div>`);
+wire();m.querySelectorAll('[data-team]').forEach(b=>b.onclick=null);
+m.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{r.run=false;cr=+b.dataset.r;bank()});
+const keep=()=>{r.got+=r.chain;S.p[team]+=r.chain;r.chain=0;save()},end=()=>{r.done=true;r.run=false;r.chain=0};
+if(r.done){if($('#nx'))$('#nx').onclick=()=>{cr=R.findIndex(x=>!x.done);bank()};if($('#re'))$('#re').onclick=()=>{R=fresh();cr=0;bank()};return}
+$('#go').onclick=()=>{r.run=!r.run;bank()};$('#show').onclick=()=>$('#ans').hidden=false;$('#bk').onclick=()=>{keep();bank()};
+const step=ok=>{r.chain=ok?(r.chain?Math.min(r.chain*2,8):1):0;r.q++;if(r.q===12){keep();end()}bank()};
+$('#ok').onclick=()=>step(true);$('#no').onclick=()=>step(false);
+if(r.run){let last=Date.now();timer=setInterval(()=>{const n=Date.now();r.ms-=n-last;last=n;if(r.ms<=0){r.ms=0;end();navigator.vibrate?.(500);bank()}else $('#tm').textContent='⏱ '+fmt()},200)}}
+const CARDS=['محمد صلاح','ليونيل ميسي','كريستيانو رونالدو','كيليان مبابي','إيرلينج هالاند','نيمار','زلاتان إبراهيموفيتش','رونالدينيو','زين الدين زيدان','محمد أبو تريكة','محمود الخطيب','حسام حسن','عصام الحضري','أحمد حسن','محمد بركات','شيكابالا','لوكا مودريتش','روبرت ليفاندوفسكي','سيرخيو راموس','مانويل نوير','تيري هنري','ديفيد بيكهام','ساديو ماني','رياض محرز'].sort(()=>Math.random()-.5);
+let ci=0,open=false,ph='ready',until=0;
+function charades(){clearInterval(timer);const act=ci%2,left=()=>Math.max(0,Math.ceil((until-Date.now())/1000));
+const score=`<div class="two">${S.n.map((n,i)=>`<div class="c">${esc(n)}<p style="font-size:2rem;font-weight:900">${S.p[i]}</p><button data-adj="${i},-1" aria-label="نقص">−</button> <button data-adj="${i},1" aria-label="زيادة">+</button></div>`).join('')}</div>`;
+const body={ready:`<p>الممثّل من ${esc(S.n[act])} بس هو اللي يشوف الكارت ويمثّل لصاحبه</p><p class="big" style="min-height:3rem" ${open?`data-secret="${act}"`:''}>${open?CARDS[ci]:'🂠 الكارت مقفول'}</p><button id="flip">${open?'إخفاء الكارت':'اكشف الكارت'}</button> <button class="y" id="start">▶ ابدأ 45 ثانية</button>`,
+act:`<p class="big" id="tm">⏱ ${left()}</p><p>دور ${esc(S.n[act])}</p><button class="g" id="early">عرفه قبل ما الوقت يخلص ✓</button>`,
+ask:`<p class="big">🔔 الوقت خلص. صاحبه عرفه؟</p><div class="two"><button class="g" id="yes">عرفه ✓</button><button class="r" id="no">لا ✗</button></div>`,
+wait:`<p class="big">فرصة ${esc(S.n[act^1])}</p><button class="y" id="steal">▶ ابدأ 10 ثواني</button>`,
+steal:`<p class="big" id="tm">⏱ ${left()}</p><p>${esc(S.n[act^1])} يخمّنوا من اللي شافوه</p><button class="g" id="got">خلصنا، سجّل</button>`,
+done:`<p class="big">الإجابة: ${CARDS[ci]}</p><p>الحكم يعدّل النقط فوق</p><button class="y" id="next">${ci===9?'إنهاء الفقرة':'الكارت الجاي'}</button>`}[ph];
+m.innerHTML=`<button data-go="menu">→ رجوع</button><h1>${G.charades[0]}</h1><details class="c"><summary>القواعد</summary>${G.charades[1]}</details>${score}`+(ci>=10?`<div class="c"><p class="big">خلصت الـ10 أسماء 👏</p><button class="y" id="again">من الأول</button></div>`:`<div class="c">الاسم ${ci+1} من 10${body}</div>`);wire();
+m.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.adj.split(',').map(Number);S.p[i]=Math.max(0,S.p[i]+d);save();charades()});
+const set=(p,sec)=>{ph=p;if(sec)until=Date.now()+sec*1000;open=false;charades()},on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
+on('again',()=>{ci=0;ph='ready';CARDS.sort(()=>Math.random()-.5);charades()});on('flip',()=>{open=!open;charades()});on('start',()=>set('act',45));on('early',()=>set('done'));on('yes',()=>set('done'));on('no',()=>set('wait'));on('steal',()=>set('steal',10));on('got',()=>set('done'));on('next',()=>{ci++;set('ready')});
+if(ph==='act'||ph==='steal')timer=setInterval(()=>{const l=left();if(!l){navigator.vibrate?.(500);set(ph==='act'?'ask':'done')}else $('#tm').textContent='⏱ '+l},200)}
+let used,cats,swaps,cur,cards;
+function newRisk(){used=new Set();cats=['كأس العالم','الكرة المصرية','أندية وملاعب','دوري الأبطال'];swaps=2;cur=null;cards=[{thief:1,time:1},{thief:1,time:1}];delete ends.risk}
+newRisk();
+function risk(){clearInterval(timer);const P=[5,10,20,40];if(cur)S.t=cur.team;
+m.innerHTML=head('risk').replace(/<div class="two score">.*<\/div>$/s,'')+`<div class="two score">${S.n.map((n,i)=>`<div class="c ${i===S.t?'on':''}">${esc(n)}<b>${S.p[i]}</b><small>كروتك</small><div class="cards"><button data-card="thief,${i}" ${cards[i].thief&&cur&&cur.team!==i?'':'disabled'}>🥷 الحرامي</button><button data-card="time,${i}" ${cards[i].time&&cur&&cur.team===i?'':'disabled'}>⏳ +30</button></div></div>`).join('')}</div>`+
+(cur?`<div class="c"><p>${cur.c} | ${P[cur.i]} نقطة | ${esc(S.n[cur.team])}${cur.stolen?' 🥷 سرقوا السؤال':''}</p><button class="y" id="tm"></button><p class="big">${RISK[cur.c][cur.i][0]}</p><button id="show">إظهار الإجابة (للحكم)</button><p class="big" id="ans" hidden>${RISK[cur.c][cur.i][1]}</p><div class="two"><button class="g" id="ok">صح ✓</button><button class="r" id="no">غلط ✗</button></div></div>`
+:`<p class="c">تغيير الأقسام: باقي ${swaps}</p>`+cats.map((c,k)=>`<div class="c"><b>${c}</b> <button data-swap="${k}" ${swaps&&![0,1,2,3].some(i=>used.has(c+'|'+i))?'':'disabled'}>🔄 غيّر</button><div class="two">${RISK[c].map((x,i)=>`<button data-q="${i}|${c}" ${used.has(c+'|'+i)?'disabled':''}>${P[i]} نقطة</button>`).join('')}</div></div>`).join(''));
+wire();
+m.querySelectorAll('[data-swap]').forEach(b=>b.onclick=()=>{const free=Object.keys(RISK).filter(c=>!cats.includes(c)&&![0,1,2,3].some(i=>used.has(c+'|'+i)));if(!free.length)return;cats[b.dataset.swap]=free[Math.random()*free.length|0];swaps--;risk()});
+m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const[i,c]=b.dataset.q.split('|');delete ends.risk;cur={c,i:+i,team:S.t,first:S.t};risk()});
+m.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const[k,t]=b.dataset.card.split(',');cards[t][k]=0;if(k==='thief'){cur.team=+t;cur.stolen=1;delete ends.risk}else ends.risk=Math.max(ends.risk||Date.now()+45000,Date.now())+30000;risk()});
+if(!cur)return;clock('risk',45);$('#show').onclick=()=>$('#ans').hidden=false;
+const done=ok=>{used.add(cur.c+'|'+cur.i);if(ok)S.p[cur.team]+=P[cur.i];S.t=cur.first^1;cur=null;save();risk()};$('#ok').onclick=()=>done(true);$('#no').onclick=()=>done(false)}
+let wi=0,hint=1;
+function who(){clearInterval(timer);const[name,h]=WHO[wi%WHO.length];m.innerHTML=head('who')+`<div class="c">${h.slice(0,hint).map(t=>`<p class="big">• ${t}</p>`).join('')}<p>قيمة السؤال: ${60-hint*10} نقطة</p></div><div class="two"><button id="more" ${hint>4?'disabled':''}>تلميح كمان</button><button id="rev">إظهار (للحكم)</button><button class="g" id="ok">عرفوه ✓</button><button class="r" id="no">غلط، الدور للتاني</button></div><p class="c" id="ans" hidden>${name}</p>`;wire();
+$('#more').onclick=()=>{hint++;who()};$('#rev').onclick=()=>$('#ans').hidden=false;$('#no').onclick=()=>{next();who()};$('#ok').onclick=()=>{add(60-hint*10);wi++;hint=1;next();who()}}
+let board=Array(9).fill(''),round=0,wins=[0,0],scored=false;
+const SETS=[[['برشلونة','ريال مدريد','ميلان'],['البرازيل','الأرجنتين','فرنسا']],[['ليفربول','تشيلسي','مانشستر سيتي'],['إسبانيا','إنجلترا','البرازيل']],[['يوفنتوس','إنتر','باريس'],['إيطاليا','الأرجنتين','البرازيل']]];
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function xo(){clearInterval(timer);const[rows,cols]=SETS[round%SETS.length],l=LINES.find(l=>board[l[0]]&&l.every(i=>board[i]===board[l[0]])),win=l?(board[l[0]]==='❌'?0:1):null,over=l||board.every(Boolean),last=round===2;
+if(win!==null&&!scored){scored=true;wins[win]++;S.p[win]+=50;save()}
+const champ=wins[0]===wins[1]?'تعادل 🤝':'🏆 بطل الإكس أو: '+esc(S.n[wins[0]>wins[1]?0:1]);
+m.innerHTML=head('xo')+`<div class="c">الجولة ${round+1} من 3 | ${wins[0]} : ${wins[1]}<br>${over?`<p class="big">${win===null?'الجولة تعادل':esc(S.n[win])+' كسب الجولة!'}</p>${last?`<p class="big">${champ}</p>`:''}`:`الدور على: ${esc(S.n[S.t])} ${S.t?'⭕':'❌'}<br><button class="y" id="tm"></button>`}</div><div class="xo"><span></span>${cols.map(c=>`<b>${c}</b>`).join('')}${rows.map((r,y)=>`<b>${r}</b>`+cols.map((c,x)=>{const k=y*3+x;return`<button data-cell="${k}" ${board[k]||over?'disabled':''} style="${board[k]?'opacity:1;font-size:2rem':''}">${board[k]||'؟'}</button>`}).join('')).join('')}</div><div class="two" style="margin-top:10px">${over?`<button class="g" id="nx">${last?'ماتش جديد':'الجولة الجاية'}</button>`:'<button id="pass">غلط، الدور للتاني</button>'}<button id="new">إعادة الماتش</button></div>`;wire();
+const pass=()=>{delete ends.xo;next();xo()},reset=r=>{round=r;board.fill('');scored=false;delete ends.xo;if(!r)wins=[0,0];S.t=r%2;save();xo()};
+if(!over){clock('xo',10,pass);$('#pass').onclick=pass}else $('#nx').onclick=()=>reset(last?0:round+1);
+$('#new').onclick=()=>reset(0);m.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{board[b.dataset.cell]=S.t?'⭕':'❌';pass()})}
+const E=`كام لاعب في الفريق جوه الملعب؟|11
+ماتش الكورة الأساسي كام دقيقة؟|90
+ضربة الجزاء من كام متر؟|11
+لقب منتخب مصر؟|الفراعنة
+ميسي من أنهي بلد؟|الأرجنتين
+كريستيانو من أنهي بلد؟|البرتغال
+النادي الملقب بالملكي؟|ريال مدريد
+منتخب السامبا؟|البرازيل
+منتخب الديوك؟|فرنسا
+منتخب الطواحين؟|هولندا
+منتخب الماتادور؟|إسبانيا
+منتخب الماكينات؟|ألمانيا
+منتخب الأسود الثلاثة؟|إنجلترا
+منتخب الأزوري؟|إيطاليا
+منتخب أسود الأطلس؟|المغرب
+منتخب محاربي الصحراء؟|الجزائر
+منتخب نسور قرطاج؟|تونس
+منتخب أسود التيرانجا؟|السنغال
+منتخب النسور الخضر؟|نيجيريا
+منتخب الأفيال؟|كوت ديفوار
+منتخب الأسود غير المروضة؟|الكاميرون
+لقب نادي ليفربول؟|الريدز
+لقب نادي أرسنال؟|المدفعجية
+لقب نادي تشيلسي؟|البلوز
+النادي المصري الملقب بالدراويش؟|الإسماعيلي
+النادي الملقب بزعيم الثغر؟|الاتحاد السكندري
+الفارس الأبيض لقب أنهي نادي؟|الزمالك
+النادي المصري من أنهي مدينة؟|بورسعيد
+الكلاسيكو الإسباني بين مين ومين؟|برشلونة وريال مدريد
+لون كارت الطرد؟|أحمر`,
+M=`بطل أمم أفريقيا 2006؟|مصر
+بطل أمم أفريقيا 2012؟|زامبيا
+بطل أمم أفريقيا 2013؟|نيجيريا
+بطل أمم أفريقيا 2015؟|كوت ديفوار
+بطل أمم أفريقيا 2017؟|الكاميرون
+بطل أمم أفريقيا 2021؟|السنغال
+صلاح بدأ في أنهي نادي؟|المقاولون العرب
+لقب محمود الخطيب؟|بيبو
+اللاعب المصري الملقب بعميد لاعبي العالم؟|أحمد حسن
+ميلان وإنتر بيتشاركوا أنهي ملعب؟|سان سيرو
+يوفنتوس من أنهي مدينة؟|تورينو
+أياكس من أنهي بلد؟|هولندا
+بنفيكا من أنهي بلد؟|البرتغال
+سيلتيك من أنهي بلد؟|اسكتلندا
+بوكا جونيورز من أنهي بلد؟|الأرجنتين
+النادي البرازيلي اللي اشتهر فيه بيليه؟|سانتوس
+ملعب نابولي اتسمى على اسم مين؟|مارادونا
+جايزة أحسن حارس في حفل الكرة الذهبية؟|جايزة ياشين
+نيمار راح باريس من أنهي نادي؟|برشلونة
+جاريث بيل راح ريال من أنهي نادي؟|توتنهام
+هازارد راح ريال من أنهي نادي؟|تشيلسي
+ليفاندوفسكي راح برشلونة من أنهي نادي؟|بايرن ميونخ
+مبابي راح ريال من أنهي نادي؟|باريس سان جيرمان
+هدف مصر في مونديال 1990 جابه مين؟|مجدي عبد الغني`,
+H=`أول كأس عالم شارك فيه كام منتخب؟|13
+هداف كأس العالم 1958؟|جوست فونتين
+هداف كأس العالم 1966؟|إيزيبيو
+هداف كأس العالم 1978؟|ماريو كيمبس
+هداف كأس العالم 1982؟|باولو روسي
+هداف كأس العالم 1986؟|جاري لينيكر
+هداف كأس العالم 1990؟|سكيلاتشي
+هداف كأس العالم 2006؟|كلوزه
+هداف كأس العالم 2010 صاحب الحذاء الذهبي؟|توماس مولر
+أول بطل لكأس أوروبا للأندية 1956؟|ريال مدريد
+بطل دوري أبطال أوروبا 1986؟|ستيوا بوخارست
+بطل دوري أبطال أوروبا 1991؟|النجم الأحمر
+بطل دوري أبطال أوروبا 1993؟|مارسيليا
+بطل دوري أبطال أوروبا 1997؟|بوروسيا دورتموند
+أول حارس يكسب الكرة الذهبية؟|ليف ياشين
+أول أفريقي يكسب الكرة الذهبية؟|جورج ويا
+أول منتخب أفريقي يوصل ربع نهائي المونديال؟|الكاميرون
+صاحب أسرع هدف في تاريخ كأس العالم؟|هاكان شوكور
+بطل يورو 1976؟|تشيكوسلوفاكيا
+بطل يورو 1988؟|هولندا`;
+const mix=a=>a.sort(()=>Math.random()-.5),parse=t=>mix(t.split('\n').map(l=>l.split('|')));
+{const e=parse(E),md=mix([...parse(M),...BANK]),h=parse(H);BANK.length=0;while(e.length+md.length+h.length)for(const p of [e,md,h])if(p.length)BANK.push(p.pop())}
+Object.assign(RISK,{'ألقاب المنتخبات':[['الديوك؟','فرنسا'],['الأزوري؟','إيطاليا'],['محاربي الصحراء؟','الجزائر'],['التانجو؟','الأرجنتين']],
+'انتقالات':[['مبابي راح ريال من فين؟','باريس سان جيرمان'],['صلاح راح ليفربول من فين؟','روما'],['زيدان راح ريال من فين؟','يوفنتوس'],['رونالدينيو راح برشلونة من فين؟','باريس سان جيرمان']],
+'أفريقيا':[['بطل 2019؟','الجزائر'],['بطل 2017؟','الكاميرون'],['بطل 2012؟','زامبيا'],['أول بطولة 1957 كسبها مين؟','مصر']]});
+WHO.push(['دييجو مارادونا',['اتولدت في الأرجنتين','لعبت لبوكا جونيورز','لعبت لبرشلونة','صنعت مجد نابولي','صاحب هدف «يد الله»']],
+['محمد صلاح',['بدأت في المقاولون العرب','لعبت في سويسرا','لعبت لفيورنتينا وروما','كسبت دوري الأبطال 2019','لقبي الملك المصري']],
+['عصام الحضري',['بدأت في دمياط','لعبت للأهلي سنين','كسبت أمم أفريقيا 4 مرات','لعبت في كأس العالم وعندي 45 سنة','لقبي السد العالي']],
+['رونالدينيو',['اتولدت في البرازيل','لعبت لباريس سان جيرمان','كسبت كأس العالم 2002','كسبت الكرة الذهبية 2005','اشتهرت بضحكتي ومهاراتي في برشلونة']]);
+mix(WHO);
+CARDS.push('دييجو مارادونا','بيليه','كاكا','إنييستا','تشافي','بوفون','إيكر كاسياس','واين روني','كيفين دي بروين','فيرجيل فان دايك','هاري كين','فينيسيوس','لامين يامال','محمد النني','تريزيجيه','عمر مرموش','أحمد فتحي','وائل جمعة','عماد متعب','طارق حامد');mix(CARDS);
+G.photo=['📸 مين في الصورة','10 كروت. افتحوا كارت، وكل لاعب في دوره يقول اسم من الـ11. غلطتين ورا بعض يخرج من الجولة. الحكم يكشف الأسماء ويزود النقط.'];
+document.head.insertAdjacentHTML('beforeend','<style>.deck{display:grid;grid-template-columns:1fr 1fr;gap:8px}.deck button{height:80px;font-size:2rem;background:#e63946}.field{background:repeating-linear-gradient(#157a3a 0 40px,#178a42 40px 80px);border:3px solid #fff;border-radius:12px;padding:8px 2px}.line{display:flex;justify-content:space-around;margin:12px 0}.line button{width:70px;min-height:52px;font-size:.72rem;padding:2px;border-radius:12px;border:2px solid #fff}.photo{width:100%;border-radius:12px}</style>');
+const L=(cat,type,title,col,xi)=>({cat,type,title,col,xi:xi.split('/').map(r=>r.split(','))});
+const LINEUPS=[L('أجنبي','نادي','برشلونة، نهائي الأبطال 2009','#7a1038','فالديز/بويول,يايا توريه,بيكيه,سيلفينيو/تشافي,بوسكيتس,إنييستا/ميسي,إيتو,هنري'),
+L('محلي','منتخب','مصر، نهائي أمم أفريقيا 2008','#c8102e','الحضري/هاني سعيد,وائل جمعة,شادي محمد/أحمد فتحي,حسني عبد ربه,أحمد حسن,سيد معوض/أبو تريكة/عمرو زكي,عماد متعب'),
+L('أجنبي','منتخب','الأرجنتين، نهائي كأس العالم 2022','#4a90d9','إيميليانو مارتينيز/مولينا,روميرو,أوتاميندي,تاليافيكو/دي بول,إنزو,ماك أليستر/ميسي,ألفاريز,دي ماريا'),
+L('أجنبي','منتخب','فرنسا، نهائي كأس العالم 1998','#1d3f91','بارتيز/تورام,ليبوف,ديساييه,ليزارازو/كاريمبو,ديشامب,بيتي/زيدان,جوركاييف/جيفارش'),
+L('أجنبي','منتخب','إسبانيا، نهائي كأس العالم 2010','#b4121b','كاسياس/راموس,بيكيه,بويول,كابديفيلا/بوسكيتس,تشابي ألونسو/إنييستا,تشافي,بيدرو/ديفيد فيا'),
+L('أجنبي','نادي','ريال مدريد، نهائي الأبطال 2018','#444b66','نافاس/كارفخال,راموس,فاران,مارسيلو/كروس,كاسيميرو,مودريتش/إيسكو/بنزيما,رونالدو'),
+L('أجنبي','نادي','ليفربول، نهائي الأبطال 2019','#a3001a','أليسون/أرنولد,ماتيب,فان دايك,روبرتسون/هندرسون,فابينيو,فينالدوم/صلاح,فيرمينو,ماني'),
+L('أجنبي','منتخب','البرازيل، نهائي كأس العالم 2002','#b59a00','ماركوس/لوسيو,إدميلسون,روكي جونيور/كافو,جيلبرتو سيلفا,كليبرسون,روبرتو كارلوس/رونالدينيو/ريفالدو,رونالدو'),
+L('أجنبي','نادي','مانشستر سيتي، نهائي الأبطال 2023','#3f86c4','إيدرسون/أكانجي,روبن دياز,أكي/ستونز,رودري/برناردو,دي بروين,جوندوجان,جريليش/هالاند'),
+L('أجنبي','نادي','ميلان، نهائي الأبطال 2007','#8b0000','ديدا/أودو,نيستا,مالديني,يانكولوفسكي/جاتوزو,بيرلو,أمبروزيني/سيدورف,كاكا/إنزاجي'),
+L('أجنبي','منتخب','إيطاليا، نهائي كأس العالم 2006','#0b5ed7','بوفون/زامبروتا,كانافارو,ماتيراتزي,جروسو/كامورانيزي,بيرلو,جاتوزو,بيروتا/توتي/توني'),
+L('أجنبي','نادي','مانشستر يونايتد، نهائي الأبطال 2008','#b80f0a','فان دير سار/براون,فيرديناند,فيديتش,إيفرا/هارجريفز,سكولز,كاريك,رونالدو/روني,تيفيز'),
+L('أجنبي','نادي','إنتر، نهائي الأبطال 2010','#10357a','جوليو سيزار/مايكون,لوسيو,صامويل,كيفو/زانيتي,كامبياسو/إيتو,سنايدر,بانديف/ميليتو'),
+L('أجنبي','منتخب','ألمانيا، نهائي كأس العالم 2014','#333333','نوير/لام,بواتينج,هوملز,هوفيديس/شفاينشتايجر,كرامر/مولر,كروس,أوزيل/كلوزه')];
+let mine=[];try{mine=JSON.parse(localStorage.getItem('photos'))||[]}catch{}
+let flt='الكل',deck=null,at=-1,shown=new Set(),opened=new Set(),all=false;
+const deal=()=>{deck=[...mine,...LINEUPS].filter(x=>flt==='الكل'||x.cat===flt||x.type===flt).sort(()=>Math.random()-.5);deck=deck.filter(x=>!opened.has(x.title)).concat(deck.filter(x=>opened.has(x.title))).slice(0,10);at=-1};
+function photo(){clearInterval(timer);if(!deck)deal();const c=deck[at];
+const score=`<div class="two">${S.n.map((n,i)=>`<div class="c">${esc(n)}<p style="font-size:2rem;font-weight:900">${S.p[i]}</p><button data-adj="${i},-1">−</button> <button data-adj="${i},1">+</button></div>`).join('')}</div>`;
+let k=0;const view=!c?'':c.img?`<div class="c"><img class="photo" src="${c.img}" alt="صورة الفريق">${all?`<p class="big">${esc(c.title)}</p>`:''}<button id="all">إظهار الإجابة (للحكم)</button></div>`
+:`<div class="field">${[...c.xi].reverse().map(r=>`<div class="line">${r.map(n=>{const id=c.xi.flat().indexOf(n),on=all||shown.has(id);k++;return`<button data-p="${id}" style="background:${c.col}">${on?n:'؟'}</button>`}).join('')}</div>`).join('')}</div><div class="c">${all?`<p class="big">${c.title}</p>`:`<small>${c.cat}، ${c.type}</small><br>`}<button id="all">كشف الكل (للحكم)</button><p><a style="color:#8ec5ff" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('صورة تشكيلة '+c.title)}">🔎 صورة الماتش ومصدرها على جوجل</a></p></div>`;
+m.innerHTML=`<button data-go="menu">→ رجوع</button><h1>${G.photo[0]}</h1><details class="c"><summary>القواعد</summary>${G.photo[1]}</details>${score}`+(c?`<button id="back">→ الكروت</button>${view}`
+:`<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${['الكل','محلي','أجنبي','نادي','منتخب'].map(f=>`<button data-f="${f}" class="${f===flt?'y':''}">${f}</button>`).join('')}</div><div class="deck" style="margin-top:8px">${deck.map((x,i)=>`<button data-c="${i}" ${opened.has(x.title)?'style="opacity:.4"':''}>${i+1}</button>`).join('')}</div>${deck.length?'':'<p class="c">مفيش صور في القسم ده لسه</p>'}<p class="c"><button id="new">10 كروت جديدة</button></p><div class="c"><b>أضف صورة من موبايلك</b><div class="two"><select id="pc"><option>محلي</option><option>أجنبي</option></select><select id="py"><option>نادي</option><option>منتخب</option></select></div><input id="pf" type="file" accept="image/*" multiple><div id="pl"></div><small id="msg">صورك: ${mine.length}. بتتحفظ على الموبايل ده.</small>${mine.length?'<br><button id="del">مسح آخر صورة</button>':''}</div>`);wire();
+const on=(q,f)=>m.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b));
+on('[data-adj]',b=>{const[i,d]=b.dataset.adj.split(',').map(Number);S.p[i]=Math.max(0,S.p[i]+d);save();photo()});
+on('[data-c]',b=>{at=+b.dataset.c;opened.add(deck[at].title);shown=new Set();all=false;photo()});
+on('[data-p]',b=>{shown.add(+b.dataset.p);photo()});on('[data-f]',b=>{flt=b.dataset.f;deal();photo()});
+on('#back',()=>{at=-1;photo()});on('#all',()=>{all=true;photo()});on('#new',()=>{deal();photo()});
+const store=()=>{try{localStorage.setItem('photos',JSON.stringify(mine));return true}catch{return false}};
+on('#del',()=>{mine.pop();store();deck=null;photo()});
+const f=$('#pf');if(f)f.onchange=async()=>{const msg=$('#msg'),box=$('#pl'),imgs=[];box.innerHTML='';
+for(const file of f.files){try{const b=await createImageBitmap(file),s=Math.min(1,800/Math.max(b.width,b.height)),cv=document.createElement('canvas');cv.width=b.width*s;cv.height=b.height*s;cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);const src=cv.toDataURL('image/jpeg',.65);imgs.push(src);box.insertAdjacentHTML('beforeend',`<img class="photo" src="${src}" alt="صورة ${imgs.length}"><input data-title placeholder="الإجابة: الفريق والماتش">`)}catch{msg.textContent='فيه صورة ماتقرتش'}}
+if(!imgs.length)return;box.insertAdjacentHTML('beforeend','<button class="g" id="sv">احفظ الصور</button>');
+$('#sv').onclick=()=>{const t=[...box.querySelectorAll('[data-title]')].map(x=>x.value.trim());if(t.some(x=>!x)){msg.textContent='اكتب إجابة تحت كل صورة';return}let n=0;for(;n<imgs.length;n++){mine.push({title:t[n],cat:$('#pc').value,type:$('#py').value,img:imgs[n]});if(!store()){mine.pop();break}}if(n<imgs.length)alert('المساحة اتملت، اتحفظ '+n+' بس');deck=null;photo()}}}
+{const add=(a,t)=>t.split('\n').forEach(l=>a.push(l.split('|')));
+add(BANK,`بطل كوبا أمريكا 2021؟|الأرجنتين
+بطل كوبا أمريكا 2019؟|البرازيل
+بطل دوري الأبطال 2021؟|تشيلسي
+بطل دوري الأبطال 2022؟|ريال مدريد
+بطل دوري الأبطال 2020؟|بايرن ميونخ
+بطل دوري الأبطال 2011؟|برشلونة
+بطل دوري الأبطال 2007؟|ميلان
+بطل دوري الأبطال 2001؟|بايرن ميونخ
+بطل الدوري الإنجليزي 2016؟|ليستر سيتي
+بطل الدوري الإنجليزي 2004؟|أرسنال
+بطل الدوري الإنجليزي 1995؟|بلاكبيرن
+بطل الدوري الأوروبي 2022؟|آينتراخت فرانكفورت
+الكرة الذهبية 1998؟|زيدان
+الكرة الذهبية 2001؟|مايكل أوين
+الكرة الذهبية 2003؟|نيدفيد
+الكرة الذهبية 2004؟|شيفتشينكو
+الكرة الذهبية 2005؟|رونالدينيو
+مين جاب هدف نهائي كأس العالم 2014؟|ماريو جوتزه
+مين جاب هدف نهائي كأس العالم 2010؟|إنييستا
+مين جاب هاتريك في نهائي 2022؟|مبابي
+مين جاب هاتريك في نهائي 1966؟|جيف هيرست
+مدرب الأرجنتين في مونديال 2022؟|سكالوني
+مدرب ألمانيا بطل العالم 2014؟|يواخيم لوف
+مدرب إسبانيا بطل العالم 2010؟|ديل بوسكي
+مدرب المغرب في مونديال 2022؟|وليد الركراكي
+مدرب إنتر بطل الأبطال 2010؟|مورينيو
+ألمانيا كسبت كأس العالم كام مرة؟|4
+الأرجنتين كسبت كأس العالم كام مرة؟|3
+أوروجواي كسبت كأس العالم كام مرة؟|2
+الترجي من أنهي بلد؟|تونس
+الوداد من أنهي بلد؟|المغرب
+صن داونز من أنهي بلد؟|جنوب أفريقيا
+مازيمبي من أنهي بلد؟|الكونغو الديمقراطية
+فلامنجو من أنهي بلد؟|البرازيل
+نهائي مونديال 2022 كان على أنهي ملعب؟|لوسيل`);
+const q=t=>t.split(';').map(x=>x.split('|'));
+Object.assign(RISK,{'الكرة الذهبية':q('2018|مودريتش;2005|رونالدينيو;2003|نيدفيد;2001|مايكل أوين'),'مدربين':q('فرنسا 2018؟|ديشامب;ليفربول 2019؟|كلوب;إسبانيا 2010؟|ديل بوسكي;ألمانيا 2014؟|لوف'),'نهائيات':q('الأبطال 2005 ليفربول كسب مين؟|ميلان;يورو 2004 اليونان كسبت مين؟|البرتغال;مونديال 2006 إيطاليا كسبت مين؟|فرنسا;مونديال 1950 الماتش الحاسم أوروجواي كسبت مين؟|البرازيل')});
+WHO.push(['ليونيل ميسي',['اتولدت في روساريو','كبرت في لاماسيا','لعبت في باريس','بلعب في إنتر ميامي','كسبت كأس العالم 2022']],['كريستيانو رونالدو',['اتولدت في جزيرة ماديرا','بدأت في سبورتنج لشبونة','كسبت يورو 2016','لعبت ليوفنتوس','رقمي المشهور 7']],['كيليان مبابي',['اتولدت في فرنسا','بدأت في موناكو','كسبت كأس العالم 2018','لعبت في باريس سنين','انتقلت لريال مدريد']],['حسام حسن',['لعبت للأهلي','ولعبت للزمالك','عندي توأم','كسبت أمم أفريقيا 2006','دربت منتخب مصر']],['محمود الخطيب',['لعبت للأهلي','كسبت الكرة الذهبية الأفريقية 1983','كسبت أمم أفريقيا 1986','بقيت رئيس نادي','لقبي بيبو']]);mix(WHO);
+CARDS.push('جورج ويا','أندريا بيرلو','باولو مالديني','روبرتو كارلوس','كافو','ريفالدو','فرانشيسكو توتي','ديديه دروجبا','صامويل إيتو','يحيى توريه','أشرف حكيمي','ياسين بونو','محمد الشناوي','أحمد سيد زيزو','إمام عاشور','حازم إمام','ميدو','سيد عبد الحفيظ','رودري','جود بيلينجهام','محمود تريزيجيه','أنطوان جريزمان','لويس سواريز','سون');mix(CARDS);
+SETS.push([['بايرن ميونخ','أتلتيكو مدريد','أرسنال'],['فرنسا','إسبانيا','البرازيل']]);}
+
+const SB_URL='https://bedijzllfwjakochtvor.supabase.co',SB_KEY='sb_publishable_ZUKceMN_yL8YFzYw5bmRYQ_JFPYXiR4';
+document.head.insertAdjacentHTML('beforeend','<style>#net{text-align:center;padding:10px;font-size:.85rem}body.hosting [data-secret="1"]{filter:blur(14px)}</style>');
+document.body.insertAdjacentHTML('beforeend','<div id="net" style="max-width:520px;margin:auto"><div class="c"><b>🌐 أونلاين</b><p id="ns">افتح غرفة وابعت الكود لصاحبك</p><button class="y" id="mk">افتح غرفة</button><input id="rc" placeholder="كود الغرفة" maxlength="6" dir="ltr"><button id="jn">دخول</button></div></div>');
+const say=t=>$('#ns').textContent=t;
+const clean=html=>{const d=new DOMParser().parseFromString(String(html),'text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style,form,base,svg,math').forEach(x=>x.remove());d.body.querySelectorAll('*').forEach(el=>[...el.attributes].forEach(a=>{const n=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(n.startsWith('on')||n==='srcdoc'||(n==='href'&&!v.startsWith('https://www.google.com/'))||(n==='src'&&!v.startsWith('data:image/')))el.removeAttribute(a.name)}));return d.body.innerHTML};
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+async function connect(code,host){say('لحظة...');try{await lib();const ch=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,storageKey:'khamsina'}}).channel('khamsina-'+code);
+const send=(event,payload)=>ch.send({type:'broadcast',event,payload});
+if(host){let wait;const push=()=>{clearTimeout(wait);wait=setTimeout(()=>{const c=m.cloneNode(true);c.querySelectorAll('[data-secret="0"]').forEach(x=>x.textContent='🂠 الكارت مع الممثّل');c.querySelectorAll('input,select').forEach(x=>x.remove());send('screen',{html:c.innerHTML})},150)};
+ch.on('broadcast',{event:'hello'},()=>{say('صاحبك دخل ✓ الكود: '+code);push()}).on('broadcast',{event:'tap'},({payload})=>{const b=m.querySelectorAll('button')[payload.i];if(b&&!b.disabled&&b.textContent===payload.t)b.click()});
+ch.subscribe(st=>{if(st==='SUBSCRIBED'){say('كود الغرفة: '+code+' (إنت الفريق الأول)');document.body.classList.add('hosting');new MutationObserver(push).observe(m,{subtree:true,childList:true,characterData:true,attributes:true});$('#mk').hidden=$('#jn').hidden=$('#rc').hidden=true}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')say('الاتصال فشل، اتأكد من النت')})}
+else{let got=false;ch.on('broadcast',{event:'screen'},({payload})=>{got=true;clearInterval(timer);m.innerHTML=clean(payload.html);say('متصل ✓ إنت الفريق التاني')});
+ch.subscribe(st=>{if(st==='SUBSCRIBED'){say('بندوّر على الغرفة...');send('hello',{});setTimeout(()=>{if(!got)say('مفيش غرفة بالكود ده')},5000);$('#mk').hidden=$('#jn').hidden=$('#rc').hidden=true;
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopImmediatePropagation();send('tap',{i:[...m.querySelectorAll('button')].indexOf(b),t:b.textContent})},true)}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')say('الاتصال فشل، اتأكد من النت')})}}
+catch{say('الأونلاين مش شغال هنا، جربه من رابط GitHub')}}
+$('#mk').onclick=()=>connect(Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join(''),true);
+$('#jn').onclick=()=>{const c=$('#rc').value.trim().toUpperCase();c.length===6?connect(c,false):say('الكود 6 حروف')};
+home();
+</script>
+</body>
+</html>
